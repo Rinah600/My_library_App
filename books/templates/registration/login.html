@@ -1,15 +1,67 @@
+
+{% load static %}
+
 <!DOCTYPE html>
-  <html lang="en">
-    <head>
-       <meta charset="UTF-8">
-       <title>Login</title>
-    </head>
-    <body>
-       <h2>Login</h2>
-       <form method="post">
-         {% csrf_token %}
-         {{ form.as_p }}
-         <button type="submit">Login</button>
-       </form>
-    </body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - MyLibrary</title>
+
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+    <script src="{% static 'books/js/script.js' %}" defer></script>
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <h1>MyLibrary</h1>
+
+            <p class="login-subtitle">
+                Welcome back! Please login to continue.
+            </p>
+
+            {% if form.errors %}
+                <div class="error-message">
+                    Your username or password is incorrect.
+                    Please try again.
+                </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <small class="field-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
 </html>

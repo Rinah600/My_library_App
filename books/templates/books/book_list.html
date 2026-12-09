@@ -1,34 +1,107 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Library Catalog</title>
+
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+    <script src="{% static 'books/js/script.js' %}" defer></script>
 </head>
+
 <body>
 
-    <h1>Library Catalog</h1>
+    <nav class="navbar">
+        <div class="nav-logo">MyLibrary</div>
 
-    <ul>
-        {% for book in books %}
-            <li>
-                <h3>
-                    <a href="{% url 'book-detail' book.pk %}">
-                        {{ book.title }}
-                    </a>
-                    by {{ book.author }}
-                </h3>
-            </li>
+        <div class="nav-links">
+            <a href="{% url 'book-list-fbv' %}">Home</a>
 
-        {% empty %}
-            <li>No books in the catalog yet.</li>
-        {% endfor %}
-    </ul>
+            <form method="post" action="{% url 'logout' %}"
+                  onsubmit="return confirmLogout();">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </nav>
 
-    <form method="post" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Logout</button>
-    </form>
+    <main class="container">
+
+        <section class="welcome-section">
+            <h1>Welcome to My Library</h1>
+            <p>Discover, explore and enjoy your next favourite book.</p>
+        </section>
+
+        <section class="catalog-section">
+
+            <div class="catalog-heading">
+                <h2>Our Book Collection</h2>
+                <p>Browse through the books in our library.</p>
+            </div>
+
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="bookSearch"
+                    placeholder="Search by book title or author..."
+                >
+            </div>
+
+            <div class="book-grid" id="bookGrid">
+
+                {% for book in books %}
+
+                    <div class="book-card">
+
+                        <div class="book-card-content">
+
+                            <h3>{{ book.title }}</h3>
+
+                            <p class="author">
+                                By {{ book.author }}
+                            </p>
+
+                            {% if book.is_available %}
+                                <span class="status available">
+                                    Available
+                                </span>
+                            {% else %}
+                                <span class="status unavailable">
+                                    Out of Stock
+                                </span>
+                            {% endif %}
+
+                            <a href="{% url 'book-detail' book.pk %}"
+                               class="view-btn">
+                                View Details
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No books in the catalog yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <p id="noResults" class="no-results" hidden>
+                No books match your search.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+    </footer>
 
 </body>
 </html>

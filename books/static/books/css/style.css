@@ -1,0 +1,365 @@
+
+/* GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6fa;
+    color: #263238;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+    background-color: #243b55;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a,
+.nav-back {
+    color: white;
+}
+
+.logout-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+    background-color: #243b55;
+    color: white;
+    padding: 45px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+}
+
+.welcome-section h1 {
+    font-size: 32px;
+    margin-top: 0;
+}
+
+.welcome-section p {
+    color: #dce6f1;
+}
+
+/* CATALOG SECTION */
+
+.catalog-heading h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.catalog-heading p {
+    color: #777;
+}
+
+/* SEARCH BAR */
+
+.search-container {
+    margin: 25px 0;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-container input:focus {
+    border-color: #243b55;
+}
+
+/* BOOK CARDS */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.book-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.book-card h3 {
+    font-size: 20px;
+    color: #243b55;
+}
+
+.author {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+/* AVAILABILITY STATUS */
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.available {
+    background-color: #d9f5e4;
+    color: #16834a;
+}
+
+.unavailable {
+    background-color: #fde2e2;
+    color: #c0392b;
+}
+
+/* BUTTONS */
+
+.view-btn,
+.back-btn {
+    display: inline-block;
+    background-color: #243b55;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.view-btn:hover,
+.back-btn:hover {
+    background-color: #3c638c;
+}
+
+/* BOOK DETAILS */
+
+.detail-container {
+    max-width: 800px;
+    margin: 60px auto;
+}
+
+.detail-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+.detail-label {
+    color: #3c638c;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.detail-card h1 {
+    color: #243b55;
+    font-size: 32px;
+}
+
+.detail-author {
+    color: #777;
+}
+
+.detail-divider {
+    border-top: 1px solid #eee;
+    margin: 25px 0;
+}
+
+.info-item {
+    margin-bottom: 25px;
+}
+
+.info-item > span:first-child {
+    display: block;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.info-item p {
+    line-height: 1.7;
+}
+
+.detail-card .back-btn {
+    margin-top: 15px;
+}
+
+/* NO SEARCH RESULTS */
+
+.no-results {
+    color: #777;
+    text-align: center;
+    padding: 30px;
+}
+
+/* LOGIN PAGE */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #243b55, #456b8f);
+}
+
+.login-container {
+    width: 90%;
+    max-width: 430px;
+}
+
+.login-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.login-card h1 {
+    text-align: center;
+    color: #243b55;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #243b55;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #243b55;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background-color: #3c638c;
+}
+
+.error-message {
+    background-color: #fde2e2;
+    color: #c0392b;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.field-error {
+    color: #c0392b;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+
+    .detail-card {
+        padding: 25px;
+    }
+
+    .detail-card h1 {
+        font-size: 25px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+}

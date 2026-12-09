@@ -1,31 +1,86 @@
 
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Book Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ book.title }} - MyLibrary</title>
+
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
 </head>
+
 <body>
 
-    <h1>Book Details</h1>
+    <nav class="navbar">
+        <div class="nav-logo">MyLibrary</div>
 
-    <h2>{{ book.title }}</h2>
+        <a href="{% url 'book-list-fbv' %}" class="nav-back">
+            Book Catalog
+        </a>
+    </nav>
 
-    <p>Author: {{ book.author }}</p>
+    <main class="container detail-container">
 
-    <p>Publication Date: {{ book.publication_date }}</p>
+        <div class="detail-card">
 
-    <p>Description: {{ book.description }}</p>
+            <p class="detail-label">BOOK INFORMATION</p>
 
-    <p>Availability:
-        {% if book.is_available %}
-            Available
-        {% else %}
-            Out of Stock
-        {% endif %}
-    </p>
+            <h1>{{ book.title }}</h1>
 
-    <a href="{% url 'book-list-fbv' %}">Back to Book List</a>
+            <p class="detail-author">
+                Written by {{ book.author }}
+            </p>
+
+            <div class="detail-divider"></div>
+
+            <div class="detail-information">
+
+                <div class="info-item">
+                    <span>Publication Date</span>
+                    <p>{{ book.publication_date }}</p>
+                </div>
+
+                <div class="info-item">
+                    <span>Description</span>
+                    <p>
+                        {% if book.description %}
+                            {{ book.description }}
+                        {% else %}
+                            No description available.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="info-item">
+                    <span>Availability</span>
+
+                    {% if book.is_available %}
+                        <span class="status available">
+                            Available
+                        </span>
+                    {% else %}
+                        <span class="status unavailable">
+                            Out of Stock
+                        </span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <a href="{% url 'book-list-fbv' %}" class="back-btn">
+                &larr; Back to Book List
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+    </footer>
 
 </body>
 </html>
