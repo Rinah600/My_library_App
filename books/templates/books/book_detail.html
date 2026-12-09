@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Details</title>
+</head>
+<body>
+
+    <h1>Book Details</h1>
+
+    <h2>{{ book.title }}</h2>
+
+    <p>Author: {{ book.author }}</p>
+
+    <p>Publication Date: {{ book.publication_date }}</p>
+
+    <p>Description: {{ book.description }}</p>
+
+    <p>Availability:
+        {% if book.is_available %}
+            Available
+        {% else %}
+            Out of Stock
+        {% endif %}
+    </p>
+
+    <a href="{% url 'book-list-fbv' %}">Back to Book List</a>
+
+</body>
+</html>

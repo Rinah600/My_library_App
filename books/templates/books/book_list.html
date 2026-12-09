@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Catalog</title>
+</head>
+<body>
+
+    <h1>Library Catalog</h1>
+
+    <ul>
+        {% for book in books %}
+            <li>
+                <h3>
+                    <a href="{% url 'book-detail' book.pk %}">
+                        {{ book.title }}
+                    </a>
+                    by {{ book.author }}
+                </h3>
+            </li>
+
+        {% empty %}
+            <li>No books in the catalog yet.</li>
+        {% endfor %}
+    </ul>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>
