@@ -1,0 +1,63 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Book</title>
+
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">MyLibrary</div>
+
+        <div class="nav-links">
+            <a href="{% url 'book-list-fbv' %}">Home</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="detail-container">
+
+            <div class="detail-card">
+
+                <h1>Delete Book</h1>
+
+                <p>
+                    Are you sure you want to delete
+                    <strong>{{ book.title }}</strong>?
+                </p>
+
+                <p>This action cannot be undone.</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="delete-btn">
+                        Yes, Delete Book
+                    </button>
+                </form>
+
+                <a href="{% url 'book-detail' book.pk %}" class="back-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

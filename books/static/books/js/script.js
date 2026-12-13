@@ -1,6 +1,3 @@
-
-// BOOK SEARCH FUNCTIONALITY
-
 const searchInput = document.getElementById("bookSearch");
 
 if (searchInput) {
@@ -31,7 +28,6 @@ if (searchInput) {
         });
 
         // Show message if no books match
-
         const noResults = document.getElementById("noResults");
 
         if (noResults) {
@@ -46,7 +42,6 @@ if (searchInput) {
 
 
 // LOGOUT CONFIRMATION
-
 function confirmLogout() {
 
     return confirm("Are you sure you want to logout?");

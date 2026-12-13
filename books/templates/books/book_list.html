@@ -19,6 +19,8 @@
 
         <div class="nav-links">
             <a href="{% url 'book-list-fbv' %}">Home</a>
+            <a href="{% url 'book-list-fbv' %}">About</a>
+            <a href="{% url 'book-list-fbv' %}">Contact</a>
 
             <form method="post" action="{% url 'logout' %}"
                   onsubmit="return confirmLogout();">
@@ -40,6 +42,7 @@
             <div class="catalog-heading">
                 <h2>Our Book Collection</h2>
                 <p>Browse through the books in our library.</p>
+                <a href="{% url 'add-book' %}">Add New Book</a>
             </div>
 
             <div class="search-container">

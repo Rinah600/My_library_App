@@ -67,9 +67,19 @@
                         </span>
                     {% endif %}
                 </div>
+                <div class="detail-actions">
+                    <a href="{% url 'update-book' book.pk %}" class="view-btn">
+                        Edit Book
+                    </a>
+    
+                    <a href="{% url 'delete-book' book.pk %}" class="delete-btn">
+                        Delete Book
+                    </a>
+
+                </div>
 
             </div>
-
+     
             <a href="{% url 'book-list-fbv' %}" class="back-btn">
                 &larr; Back to Book List
             </a>

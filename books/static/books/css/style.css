@@ -1,6 +1,3 @@
-
-/* GENERAL STYLING */
-
 * {
     box-sizing: border-box;
 }
@@ -362,4 +359,166 @@ a {
     .login-card {
         padding: 25px;
     }
+}
+
+
+/* ADD BOOK PAGE */
+
+
+/* ADD BOOK PAGE */
+
+.add-book-section {
+    max-width: 750px;
+    margin: 50px auto;
+}
+
+.form-heading {
+    margin-bottom: 25px;
+}
+
+.form-heading h1 {
+    color: #243b55;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.form-heading p {
+    color: #777;
+    line-height: 1.6;
+}
+
+/* FORM CARD */
+
+.book-form {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+    border: 1px solid #eeeeee;
+}
+
+/* FORM FIELDS */
+
+.book-form p {
+    margin-bottom: 22px;
+}
+
+.book-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+    color: #263238;
+}
+
+.book-form input:not([type="checkbox"]),
+.book-form textarea,
+.book-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #263238;
+    background-color: #fff;
+}
+
+.book-form input:focus,
+.book-form textarea:focus,
+.book-form select:focus {
+    outline: none;
+    border-color: #243b55;
+}
+
+/* AVAILABILITY CHECKBOX */
+
+.book-form input[type="checkbox"] {
+    width: auto;
+    accent-color: #243b55;
+}
+
+/* ADD BOOK BUTTON */
+
+.submit-btn {
+    display: inline-block;
+    width: 100%;
+    background-color: #243b55;
+    color: white;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #3c638c;
+}
+
+/* BACK LINK */
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #3c638c;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* FORM ERRORS */
+
+.book-form .errorlist {
+    color: #c0392b;
+    font-size: 13px;
+    list-style: none;
+    padding: 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .add-book-section {
+        margin: 25px auto;
+    }
+
+    .book-form {
+        padding: 25px;
+    }
+
+    .form-heading h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* DELETE BUTTON */
+
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-right: 10px;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.detail-actions .delete-btn {
+    display: inline-block;
+    text-decoration: none;
 }
