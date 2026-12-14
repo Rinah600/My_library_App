@@ -1,13 +1,24 @@
 from django.db import models
+import uuid
 
-# Create your models here.
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
 
 class Book(models.Model):
-  title = models.CharField(max_length=200)
-  author = models.CharField(max_length=100)
-  publication_date = models.DateField()
-  description = models.TextField(blank=True)
-  is_available = models.BooleanField(default=True)
+    public_uid = models.UUIDField(
+    default=uuid.uuid4,
+    unique=True,
+    editable=False
+)
 
-  def __str__(self):
-    return self.title
+    title = models.CharField(max_length=200)
+    author = models.ForeignKey(Author, on_delete=models.CASCADE)
+    publication_date = models.DateField()
+    description = models.TextField(blank=True)
+    is_available = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title

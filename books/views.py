@@ -4,7 +4,10 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Book
 from .forms import BookForm
-
+from django.urls import reverse_lazy
+from django.views.generic import CreateView
+from .models import Author
+from .forms import AuthorForm
 
 # Function-based view
 @login_required(login_url='/login/')
@@ -23,8 +26,8 @@ class BookListView(LoginRequiredMixin, ListView):
 
 # Detail view
 @login_required(login_url='/login/')
-def book_detail(request, pk):
-    book = get_object_or_404(Book, pk=pk)
+def book_detail(request, uid):
+    book = get_object_or_404(Book, public_uid=uid)
     context = {'book': book}
     return render(request, 'books/book_detail.html', context)
 
@@ -62,7 +65,7 @@ def update_book(request, pk):
 
         if form.is_valid():
             form.save()
-            return redirect('book-detail', pk=book.pk)
+            return redirect('book-detail', book.public_uid)
 
     else:
         form = BookForm(instance=book)
@@ -82,3 +85,36 @@ def delete_book(request, pk):
         return redirect('book-list-fbv')
 
     return render(request, 'books/delete_book.html', {'book': book})
+
+
+# Author List View
+@login_required(login_url='/login/')
+def author_list(request):
+    authors = Author.objects.all()
+
+    context = {
+        'authors': authors
+    }
+
+    return render(request, 'books/author_list.html', context)
+
+
+# Author Create View
+@login_required(login_url='/login/')
+def author_create(request):
+
+    if request.method == 'POST':
+        form = AuthorForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('author-list')
+
+    else:
+        form = AuthorForm()
+
+    context = {
+        'form': form
+    }
+
+    return render(request, 'books/author_form.html', context)

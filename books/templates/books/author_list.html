@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authors | MyLibrary</title>
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">MyLibrary</div>
+
+        <div class="nav-links">
+            <a href="{% url 'book-list-fbv' %}">Home</a>
+            <a href="{% url 'author-list' %}">Authors</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="catalog-heading">
+            <h1>Our Authors</h1>
+            <p>Browse the authors available in our library.</p>
+
+            <a href="{% url 'author-create' %}" class="view-btn">
+                Add New Author
+            </a>
+        </section>
+
+        <section class="book-grid">
+
+            {% for author in authors %}
+
+                <div class="book-card">
+                    <h3>{{ author.name }}</h3>
+                </div>
+
+            {% empty %}
+
+                <p>No authors have been added yet.</p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

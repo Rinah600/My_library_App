@@ -1,0 +1,59 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Author | MyLibrary</title>
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">MyLibrary</div>
+
+        <div class="nav-links">
+            <a href="{% url 'book-list-fbv' %}">Home</a>
+            <a href="{% url 'author-list' %}">Authors</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="add-book-section">
+
+            <div class="form-heading">
+                <h1>Add a New Author</h1>
+                <p>Enter the name of the author you want to add.</p>
+            </div>
+
+            <div class="book-form">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button type="submit" class="submit-btn">
+                        Save Author
+                    </button>
+                </form>
+
+                <a href="{% url 'author-list' %}" class="back-link">
+                    Back to Authors
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
