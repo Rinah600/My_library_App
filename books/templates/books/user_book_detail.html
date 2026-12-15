@@ -1,0 +1,59 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ book.title }} | MyLibrary</title>
+
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">MyLibrary</div>
+
+        <div class="nav-links">
+            <a href="{% url 'user-book-list' %}">Home</a>
+            <a href="#">Login</a>
+            <a href="#">Register</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="book-details">
+
+            <h1>{{ book.title }}</h1>
+
+            <p><strong>Author:</strong> {{ book.author.name }}</p>
+
+            <p>
+                <strong>Publication Date:</strong>
+                {{ book.publication_date }}
+            </p>
+
+            <h3>About this book</h3>
+
+            <p>
+                {{ book.description|default:"No description available for this book." }}
+            </p>
+
+            <a href="{% url 'user-book-list' %}" class="view-btn">
+                Back to Catalogue
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -9,5 +9,7 @@ urlpatterns = [
     path('authors/add/', views.author_create, name='author-create'), 
     path('update/<int:pk>/', views.update_book, name='update-book'),
     path('delete/<int:pk>/', views.delete_book, name='delete-book'), 
-    path('<uuid:uid>/', views.book_detail, name='book-detail'),  
+    path('catalogue/', views.user_book_list, name='user-book-list'),
+    path('catalogue/<uuid:uid>/', views.user_book_detail, name='user-book-detail'),
+    path('<uuid:uid>/', views.book_detail, name='book-detail'),   
 ]

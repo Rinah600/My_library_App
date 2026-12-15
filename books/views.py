@@ -8,6 +8,7 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView
 from .models import Author
 from .forms import AuthorForm
+from django.db.models import Q
 
 # Function-based view
 @login_required(login_url='/login/')
@@ -118,3 +119,32 @@ def author_create(request):
     }
 
     return render(request, 'books/author_form.html', context)
+
+# Public User Book Catalogue
+def user_book_list(request):
+    search_query = request.GET.get('search', '')
+
+    books = Book.objects.all()
+
+    if search_query:
+        books = books.filter(
+            Q(title__icontains=search_query) |
+            Q(author__name__icontains=search_query)
+        )
+
+    context = {
+        'books': books,
+        'search_query': search_query
+    }
+
+    return render(request, 'books/user_book_list.html', context)
+
+# Public User Book Detail
+def user_book_detail(request, uid):
+    book = get_object_or_404(Book, public_uid=uid)
+
+    context = {
+        'book': book
+    }
+
+    return render(request, 'books/user_book_detail.html', context)

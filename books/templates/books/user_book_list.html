@@ -1,0 +1,88 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Books | MyLibrary</title>
+
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-logo">MyLibrary</div>
+
+        <div class="nav-links">
+            <a href="{% url 'user-book-list' %}">Home</a>
+            <a href="#">Login</a>
+            <a href="#">Register</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Page Heading -->
+        <section class="catalog-heading">
+            <h1>Discover Your Next Read</h1>
+            <p>Explore our collection of books and find something interesting to read.</p>
+        </section>
+
+        <!-- Search Form -->
+        <section class="search-section">
+            <form method="GET" action="{% url 'user-book-list' %}">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by book title or author..."
+                    value="{{ search_query }}"
+                >
+
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <!-- Book Collection -->
+        <section class="book-grid">
+
+            {% for book in books %}
+
+                <div class="book-card">
+
+                    <h3>{{ book.title }}</h3>
+
+                    <p><strong>Author:</strong> {{ book.author.name }}</p>
+
+                    <p>
+                        <strong>Published:</strong>
+                        {{ book.publication_date }}
+                    </p>
+
+                    <a href="{% url 'user-book-detail' book.public_uid %}"
+                       class="view-btn">
+                        View Details
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p>No books found. Try another search.</p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
