@@ -1,0 +1,63 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | MyLibrary</title>
+
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">MyLibrary</div>
+
+        <div class="nav-links">
+            <a href="{% url 'user-book-list' %}">Home</a>
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="add-book-section">
+
+            <div class="form-heading">
+                <h1>Create an Account</h1>
+                <p>Join MyLibrary and explore our book collection.</p>
+            </div>
+
+            <div class="book-form">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button type="submit" class="submit-btn">
+                        Register
+                    </button>
+                </form>
+
+                <p>
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login here</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

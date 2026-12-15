@@ -21,8 +21,11 @@ from django.views.generic import RedirectView
 
 urlpatterns = [
     path('', RedirectView.as_view(url='/login/')),
+    path('', RedirectView.as_view(url='/books/catalogue/')),
     path('admin/', admin.site.urls),
     path('books/', include('books.urls')),
     path('login/', auth_views.LoginView.as_view(template_name='registration/login.html'), name='login'),
+    path('user-login/', auth_views.LoginView.as_view(template_name='registration/user_login.html', next_page='/books/catalogue/'), name='user-login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+   
 ]

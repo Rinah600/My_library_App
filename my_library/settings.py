@@ -69,8 +69,10 @@ TEMPLATES = [
   },
 ]
 LOGIN_URL = '/login/'
-LOGIN_REDIRECT_URL = '/books/fbv/' # Redirect to book list after login
-LOGOUT_REDIRECT_URL = '/login/' # Redirect to login page after logout
+
+LOGIN_REDIRECT_URL = '/books/catalogue/'
+
+LOGOUT_REDIRECT_URL = '/login/'
 
 WSGI_APPLICATION = 'my_library.wsgi.application'
 

@@ -9,6 +9,7 @@ from django.views.generic import CreateView
 from .models import Author
 from .forms import AuthorForm
 from django.db.models import Q
+from django.contrib.auth.forms import UserCreationForm
 
 # Function-based view
 @login_required(login_url='/login/')
@@ -148,3 +149,22 @@ def user_book_detail(request, uid):
     }
 
     return render(request, 'books/user_book_detail.html', context)
+
+# User Registration
+def register(request):
+
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('user-login')
+
+    else:
+        form = UserCreationForm()
+
+    context = {
+        'form': form
+    }
+
+    return render(request, 'books/register.html', context)

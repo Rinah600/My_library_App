@@ -20,8 +20,13 @@
 
         <div class="nav-links">
             <a href="{% url 'user-book-list' %}">Home</a>
-            <a href="#">Login</a>
-            <a href="#">Register</a>
+            <a href="{% url 'user-login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+            <form method="post" action="{% url 'logout' %}"
+                  onsubmit="return confirmLogout();">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
         </div>
     </nav>
 
