@@ -6,7 +6,7 @@ from .models import Book, Author, ReadingList
 from .forms import BookForm
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
-from .forms import AuthorForm
+from .forms import AuthorForm, ProfileForm
 from django.db.models import Q
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib import messages
@@ -264,3 +264,24 @@ def remove_from_reading_list(request, uid):
                 )
 
     return redirect('my-reading-list')
+
+
+@login_required(login_url='/user-login/')
+def user_profile(request):
+
+    if request.method == 'POST':
+        form = ProfileForm(request.POST, instance=request.user)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Your profile has been updated successfully!")
+            return redirect('user-profile')
+
+    else:
+        form = ProfileForm(instance=request.user)
+
+    context = {
+        'form': form
+    }
+
+    return render(request, 'books/user_profile.html', context)

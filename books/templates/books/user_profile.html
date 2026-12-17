@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | MyLibrary</title>
+
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <h2>My Profile</h2>
+
+            <a href="{% url 'user-book-list' %}" class="back-btn">
+                Back to Dashboard
+            </a>
+
+        </header>
+
+
+        <main class="profile-content">
+
+            <section class="profile-heading">
+
+                <div class="profile-avatar">
+                    {{ user.username|first|upper }}
+                </div>
+
+                <h1>My Account</h1>
+
+                <p>View and update your personal information.</p>
+
+            </section>
+
+
+        
+
+
+            <section class="profile-card">
+
+                <h2>Personal Information</h2>
+
+                <p class="profile-description">
+                    Update the information associated with your account.
+                </p>
+
+
+                <form method="POST" class="profile-form">
+
+                    {% csrf_token %}
+
+                    {{ form.non_field_errors }}
+
+                    {% for field in form %}
+
+                        <div class="profile-form-group">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                                <div class="field-error">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+
+                    <div class="profile-actions">
+
+                        <button type="submit" class="submit-btn">
+                            Save Changes
+                        </button>
+
+                        <a href="{% url 'user-book-list' %}" class="back-link">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+                <div class="profile-date">
+                    <strong>Member since:</strong>
+                    {{ user.date_joined|date:"d F Y" }}
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

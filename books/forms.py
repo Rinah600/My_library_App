@@ -1,6 +1,8 @@
+
 from datetime import date
 from django import forms
 from .models import Book, Author
+from django.contrib.auth.models import User
 
 class BookForm(forms.ModelForm):
     class Meta:
@@ -11,18 +13,20 @@ class BookForm(forms.ModelForm):
             "author",
             "publication_date",
             "description",
-            'total_copies',
-            'available_copies',
-            'pdf_file'
+            "total_copies",
+            "available_copies",
+            "pdf_file",
+            "cover_image",
         ]
 
         labels = {
             "title": "Book Title",
             "publication_date": "Publication Date",
             "description": "Book Description",
-            'total_copies': 'Total Copies',
-            'available_copies': 'Available Copies',
-            'pdf_file': 'Upload Book (PDF)'
+            "total_copies": "Total Copies",
+            "available_copies": "Available Copies",
+            "pdf_file": "Upload Book (PDF)",
+            "cover_image": "Upload Book Cover",
         }
 
         widgets = {
@@ -59,12 +63,12 @@ class BookForm(forms.ModelForm):
             )
 
         return pub_date
-    
+
     def clean(self):
         cleaned_data = super().clean()
 
-        total = cleaned_data.get('total_copies')
-        available = cleaned_data.get('available_copies')
+        total = cleaned_data.get("total_copies")
+        available = cleaned_data.get("available_copies")
 
         if total is not None and available is not None:
             if available > total:
@@ -73,7 +77,8 @@ class BookForm(forms.ModelForm):
                 )
 
         return cleaned_data
-    
+
+
 class AuthorForm(forms.ModelForm):
     class Meta:
         model = Author
@@ -87,4 +92,23 @@ class AuthorForm(forms.ModelForm):
             'name': forms.TextInput(attrs={
                 'placeholder': 'Enter author name'
             }),
+        }
+
+class ProfileForm(forms.ModelForm):
+
+    class Meta:
+        model = User
+
+        fields = [
+            'username',
+            'first_name',
+            'last_name',
+            'email'
+        ]
+
+        labels = {
+            'username': 'Username',
+            'first_name': 'First Name',
+            'last_name': 'Last Name',
+            'email': 'Email Address'
         }

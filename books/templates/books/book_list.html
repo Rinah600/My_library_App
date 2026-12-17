@@ -60,6 +60,13 @@
                     <div class="book-card">
 
                         <div class="book-card-content">
+                            {% if book.cover_image %}
+                                <img src="{{ book.cover_image.url }}"
+                                    alt="Cover of {{ book.title }}"
+                                    class="book-cover">
+                            {% else %}
+                                <p>No cover image</p>
+                            {% endif %}
 
                             <h3>{{ book.title }}</h3>
 
