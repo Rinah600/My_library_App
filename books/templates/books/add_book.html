@@ -33,7 +33,7 @@
 
             <div class="book-form">
 
-                <form method="POST">
+                <form method="POST" enctype="multipart/form-data">
                     {% csrf_token %}
 
                     {{ form.as_p }}
@@ -56,3 +56,5 @@
     <footer class="footer">
         <p>&copy; 2026 MyLibrary. All rights reserved.</p>
     </footer>
+</body>
+</html>

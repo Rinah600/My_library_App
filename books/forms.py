@@ -11,12 +11,18 @@ class BookForm(forms.ModelForm):
             "author",
             "publication_date",
             "description",
+            'total_copies',
+            'available_copies',
+            'pdf_file'
         ]
 
         labels = {
             "title": "Book Title",
             "publication_date": "Publication Date",
             "description": "Book Description",
+            'total_copies': 'Total Copies',
+            'available_copies': 'Available Copies',
+            'pdf_file': 'Upload Book (PDF)'
         }
 
         widgets = {
@@ -53,6 +59,20 @@ class BookForm(forms.ModelForm):
             )
 
         return pub_date
+    
+    def clean(self):
+        cleaned_data = super().clean()
+
+        total = cleaned_data.get('total_copies')
+        available = cleaned_data.get('available_copies')
+
+        if total is not None and available is not None:
+            if available > total:
+                raise forms.ValidationError(
+                    "Available copies cannot exceed total copies."
+                )
+
+        return cleaned_data
     
 class AuthorForm(forms.ModelForm):
     class Meta:

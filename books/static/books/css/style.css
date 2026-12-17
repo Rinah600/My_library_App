@@ -522,3 +522,19 @@ a {
     display: inline-block;
     text-decoration: none;
 }
+
+/* BOOK AVAILABILITY */
+
+.book-availability {
+    margin: 12px 0;
+}
+
+.available {
+    color: #198754;
+    font-weight: bold;
+}
+
+.unavailable {
+    color: #dc3545;
+    font-weight: bold;
+}

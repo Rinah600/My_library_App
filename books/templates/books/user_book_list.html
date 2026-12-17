@@ -67,13 +67,31 @@
                         <strong>Published:</strong>
                         {{ book.publication_date }}
                     </p>
+                    <div class="book-availability">
+
+                        {% if book.is_available %}
+                            <p class="available">
+                                Available
+                            </p>
+
+                            <p>
+                                {{ book.available_copies }} copies available
+                            </p>
+
+                        {% else %}
+                            <p class="unavailable">
+                                Currently unavailable
+                            </p>
+                        {% endif %}
+
+                    </div>
 
                     <a href="{% url 'user-book-detail' book.public_uid %}"
                        class="view-btn">
                         View Details
                     </a>
 
-                </div>
+                    </div>
 
             {% empty %}
 

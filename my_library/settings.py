@@ -133,3 +133,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+#to manage pdf storage
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

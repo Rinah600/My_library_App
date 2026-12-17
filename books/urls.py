@@ -12,5 +12,8 @@ urlpatterns = [
     path('register/', views.register, name='register'),
     path('catalogue/', views.user_book_list, name='user-book-list'),
     path('catalogue/<uuid:uid>/', views.user_book_detail, name='user-book-detail'),
+    path('reading-list/', views.my_reading_list, name='my-reading-list'),
+    path('add-to-reading-list/<uuid:uid>/', views.add_to_reading_list, name='add-to-reading-list'),
+    path('remove-from-reading-list/<uuid:uid>/', views.remove_from_reading_list, name='remove-from-reading-list'),
     path('<uuid:uid>/', views.book_detail, name='book-detail'),   
 ]

@@ -17,8 +17,8 @@
 
         <div class="nav-links">
             <a href="{% url 'user-book-list' %}">Home</a>
-            <a href="#">Login</a>
-            <a href="#">Register</a>
+            <a href="{% url 'user-login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
         </div>
     </nav>
 
@@ -40,6 +40,37 @@
             <p>
                 {{ book.description|default:"No description available for this book." }}
             </p>
+            {% if book.pdf_file %}
+            <a href="{{ book.pdf_file.url }}" target="_blank" class="submit-btn">
+            Read Book</a>
+            {% else %}          
+            <p>This book does not have an ebook available yet.</p>
+            {% endif %}
+            <div class="book-availability">
+
+                {% if book.is_available %}
+                <p class="available">Available</p>
+                <p>Copies available: {{ book.available_copies }}</p>
+                {% else %}
+                <p class="unavailable">Currently unavailable</p>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                        <form method="POST" action="{% url 'add-to-reading-list' book.public_uid %}">
+                            {% csrf_token %}
+                            <button type="submit" class="submit-btn">
+                                Add to Reading List
+                            </button>
+                        </form>
+                        <a href="{% url 'my-reading-list' %}">View My Reading List</a>
+                    {% else %}
+                        <p>
+                            <a href="{% url 'user-login' %}">Login</a> add this book to your reading list.
+                        </p>
+                    {% endif %}
+
+            </div>
+            
 
             <a href="{% url 'user-book-list' %}" class="view-btn">
                 Back to Catalogue

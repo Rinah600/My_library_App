@@ -2,14 +2,15 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.views.generic import ListView
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
-from .models import Book
+from .models import Book, Author, ReadingList
 from .forms import BookForm
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
-from .models import Author
 from .forms import AuthorForm
 from django.db.models import Q
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib import messages
+from django.db import transaction
 
 # Function-based view
 @login_required(login_url='/login/')
@@ -35,12 +36,12 @@ def book_detail(request, uid):
 
 
 
-
+# Add book
 @login_required(login_url='/login/')
 def add_book(request):
 
     if request.method == 'POST':
-        form = BookForm(request.POST)
+        form = BookForm(request.POST, request.FILES)
 
         if form.is_valid():
             new_book = form.save()
@@ -63,7 +64,7 @@ def update_book(request, pk):
     book = get_object_or_404(Book, pk=pk)
 
     if request.method == 'POST':
-        form = BookForm(request.POST, instance=book)
+        form = BookForm(request.POST, request.FILES, instance=book)
 
         if form.is_valid():
             form.save()
@@ -168,3 +169,98 @@ def register(request):
     }
 
     return render(request, 'books/register.html', context)
+
+#Add a book to the reading list
+
+@login_required(login_url='/user-login/')
+def add_to_reading_list(request, uid):
+
+    if request.method == 'POST':
+
+        with transaction.atomic():
+
+            book = get_object_or_404(
+                Book.objects.select_for_update(),
+                public_uid=uid
+            )
+
+            # Check if user already has this book
+            already_added = ReadingList.objects.filter(
+                user=request.user,
+                book=book
+            ).exists()
+
+            if already_added:
+                messages.info(
+                    request,
+                    "This book is already in your reading list."
+                )
+
+            elif book.available_copies > 0:
+
+                ReadingList.objects.create(
+                    user=request.user,
+                    book=book
+                )
+
+                book.available_copies -= 1
+                book.save(update_fields=['available_copies'])
+
+                messages.success(
+                    request,
+                    "Book added to your reading list!"
+                )
+
+            else:
+                messages.error(
+                    request,
+                    "Sorry, this book is currently unavailable."
+                )
+
+    return redirect('user-book-detail', uid=uid)
+
+
+#dispaly the user's reading list
+@login_required(login_url='/user-login/')
+def my_reading_list(request):
+    reading_books = ReadingList.objects.filter(
+        user=request.user
+    ).select_related('book', 'book__author')
+
+    context = {
+        'reading_books': reading_books
+    }
+
+    return render(request, 'books/my_reading_list.html', context)
+
+#remove book from reading list
+
+@login_required(login_url='/user-login/')
+def remove_from_reading_list(request, uid):
+
+    if request.method == 'POST':
+
+        with transaction.atomic():
+
+            book = get_object_or_404(
+                Book.objects.select_for_update(),
+                public_uid=uid
+            )
+
+            reading_entry = ReadingList.objects.filter(
+                user=request.user,
+                book=book
+            ).first()
+
+            if reading_entry:
+                reading_entry.delete()
+
+                book.available_copies += 1
+                book.save(update_fields=['available_copies'])
+
+                messages.success(
+                    request,
+                    "Book removed and returned to the library."
+                )
+
+    return redirect('my-reading-list')

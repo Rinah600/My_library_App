@@ -1,0 +1,98 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Reading List | MyLibrary</title>
+
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">MyLibrary</div>
+
+        <div class="nav-links">
+            <a href="{% url 'user-book-list' %}">Home</a>
+            <a href="{% url 'my-reading-list' %}">My Reading List</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="book-details">
+
+            <h1>My Reading List</h1>
+
+            <p>Books you have saved to read later.</p>
+
+            {% if reading_books %}
+
+                {% for item in reading_books %}
+
+                    <div class="book-card">
+
+                        <h3>{{ item.book.title }}</h3>
+
+                        <p>
+                            <strong>Author:</strong>
+                            {{ item.book.author.name }}
+                        </p>
+
+                        <p>
+                            <strong>Added on:</strong>
+                            {{ item.date_added|date:"d M Y" }}
+                        </p>
+
+                        {% if item.book.pdf_file %}
+                            <a href="{{ item.book.pdf_file.url }}"
+                               target="_blank"
+                               class="view-btn">
+                                Read Book
+                            </a>
+                        {% else %}
+                            <p>Ebook not available.</p>
+                        {% endif %}
+
+                        <a href="{% url 'user-book-detail' item.book.public_uid %}"
+                           class="view-btn">
+                            View Details
+                        </a>
+                        <form method="POST"
+                        action="{% url 'remove-from-reading-list' item.book.public_uid %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="delete-btn">
+                            Remove from Reading List
+                        </button>
+                        </form>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>You have not added any books to your reading list yet.</p>
+
+                <a href="{% url 'user-book-list' %}" class="view-btn">
+                    Browse Books
+                </a>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
